@@ -128,6 +128,3 @@ If you find this research work useful, please consider citing:
 }
 ```
 
-## Acknowledgement
-This research was supported by [Mitacs GRI 2024](https://www.mitacs.ca/our-programs/globalink-research-internship-students/) program.
-
