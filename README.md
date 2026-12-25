@@ -14,56 +14,64 @@
 >Qualitative results of LENS-Net on INTSD.
 
 ## INTSD v/s Other Datasets
-**Table 1: Overview of traffic sign datasets.**
+**Table 1: Comparison of publicly available traffic sign datasets.**
 
-| Dataset | Images | Classes | Signs | Attributes | Region | Boxes | Unique | Heavily Night-time<sup>†</sup> |
+| Dataset | Images | Classes | Signs | Attributes | Region | Boxes | Unique | Nighttime |
 | :--- | ---: | ---: | ---: | :--- | :--- | :---: | :---: | :---: |
-| **INTSD** | **11,016** | **41** | **14,044** | tampered, blur, glare, advertisements, MTSD attributes | India | ✓ | ✗ | ✓ |
+| **INTSD (ours)** | **11,016** | **41** | **14,044** | tampered, blur, glare, advertisements, MTSD's attributes | India | ✓ | ✗ | ✓ |
+| CNTSSS | 4,062 | 3 | 7,687 | ✗ | China | ✓ | ✗ | ✓ |
 | MTSD | 105,830 | 400 | 354,154 | occluded, exterior, dummy, out-of-frame, included, ambiguous | Global | ✓ | ✓ | ✗ |
-| TT100K<sup>‡</sup> | 100,000 | 221<sup>¶</sup> | 26,349 | ✗ | China | ✓ | ✓ | ✗ |
-| MVD<sup>⊥</sup> | 20,000 | 2 | 174,541 | ✗ | Global | ✓ | ✓ | ✗ |
+| TT100K | 100,000<sup>‡</sup> | 221<sup>¶</sup> | 26,349 | ✗ | China | ✓ | ✓ | ✗ |
+| MVD | 20,000 | 2<sup>⊺</sup> | 174,541 | ✗ | Global | ✓ | ✓ | ✗ |
 | BDD100K | 100,000 | 1 | 343,777 | ✗ | USA | ✓ | ✗ | ✗ |
+| DFG | 6,957 | 200 | 13,239<sup>⋄</sup> | ✗ | Slovenia | ✓ | ✗ | ✗ |
 | GTSDB | 900 | 43 | 852 | ✗ | Germany | ✓ | ✗ | ✗ |
-| RTSD<sup>§</sup> | 179,138 | 156 | 104,358 | ✗ | Russia | ✓ | ✗ | ✗ |
+| RTSD | 179,138<sup>§</sup> | 156 | 104,358<sup>§</sup> | ✗ | Russia | ✓ | ✗ | ✗ |
 | STS | 3,777 | 20 | 5,582 | ✗ | Sweden | ✓ | ✗ | ✗ |
 | LISA | 6,610 | 47 | 7,855 | ✗ | USA | ✓ | ✗ | ✗ |
 | GTSRB | ✗ | 43 | 39,210 | ✗ | Germany | ✗ | ✓ | ✗ |
 | BelgiumTS | ✗ | 108 | 8,851 | ✗ | Belgium | ✗ | ✗ | ✗ |
 
 <sub>
-<sup>†</sup> Dataset contains more than 50% night-time images.<br>
-<sup>‡</sup> Only 10,000 TT100K images contain signboards.<br>
+<b>Unique</b>: the same physical signboard does not appear in multiple images.<br>
+<b>Nighttime</b>: dataset primarily collected under nighttime conditions.<br>
+<sup>‡</sup> TT100K contains only 10,000 images with signboards.<br>
 <sup>¶</sup> 45 classes have more than 100 examples.<br>
-<sup>⊥</sup> MVD only contains front and back signboard classes.<br>
+<sup>⊺</sup> MVD contains only front and back signboard classes.<br>
+<sup>⋄</sup> Only tightly annotated instances larger than 30 px are counted.<br>
 <sup>§</sup> Video frames covering only 15,630 unique signs.
 </sub>
-
 
 ## Results
 
 >Table 2: Signbaord Detection on the INTSD.
 
-| Model           | mAP@50 (%)                              | mAP@50:95 (%)                             | 
-|-----------------|-----------------------------------------|-------------------------------------------|
-| **Faster-RCNN** | 62.60                                   | 43.22                                     |
-| **DAI-Net**     | 87.18                                   | 62.56                                     | 
-| **YOLOv8**      | 90.13                                   | 77.21                                     | 
-| **YOLO-TS**     | 90.77                                   | 77.27                                     | 
-| **LENS-Net**    | **92.56**                               | **79.54**                                 | 
+
+| Model | mAP@50 | mAP@50:95 | FPS | Total Params (M) | Trainable Params (M) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Faster R-CNN | 62.60 | 43.22 | 23.38 | 41.50 | 41.50 |
+| DAI-Net | 87.18 | 62.56 | 20.15 | 49.83 | 49.83 |
+| YOLOv12-L | 82.84 | 64.93 | 59.08 | 26.48 | 26.48 |
+| GOLD-YOLO-L | 88.70 | 72.11 | 42.64 | 74.99 | 74.99 |
+| YOLO-LLTS | 90.00 | 73.65 | 56.34 | 9.87 | 9.87 |
+| YOLOv10-L | 90.00 | 75.81 | 64.39 | 25.83 | 25.83 |
+| YOLOv8 | 90.13 | 77.21 | **83.71** | 11.14 | 11.14 |
+| YOLO-TS | 90.82 | 77.27 | 62.52 | 23.39 | 23.39 |
+| **LENS-Net (ours)** | **94.46** | **81.56** | 78.11 | 11.18 | 11.18 |
 
 >Table 3: Signbaord Classification on the INTSD.
 
-| Model                  | A.P. (%)                         | A.R. (%)                                  | 
-|------------------------|----------------------------------|-------------------------------------------|
-| **BLIP**               | 49.33                            | 47.81                                     |
-| **CLIP**               | 65.25                            | 68.11                                     |  
-| **DeIT**               | 65.89                            | 59.69                                     | 
-| **Rishabh et al.**     | 70.49                            | 66.99                                     | 
-| **LENS-Net**           | **78.89**                        | **75.56**                                 | 
-
-
->Ablation study on the impact of major components in LENS-Net for TSR on INSTD.
-![](images/ablation.jpeg)
+| Model | A.P. | A.R. | Acc. | FPS | Total Params (M) | Trainable Params (M) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| YOLOv10-L | 37.24 | 26.51 | 70.32 | 64.37 | 25.83 | 25.83 |
+| YOLOv12-L | 45.70 | 39.60 | 67.66 | 59.14 | 26.48 | 26.48 |
+| BLIP | 49.33 | 47.81 | 69.90 | 75.37 | 4060.87 | 8.93 |
+| CLIP | 65.25 | 68.11 | 82.49 | 72.37 | 434.04 | 12.85 |
+| DeiT | 65.89 | 59.69 | 82.13 | 136.98 | 85.83 | 85.83 |
+| Rishabh et al. | 74.49 | 69.98 | 88.21 | 60.25 | 26.87 | 26.85 |
+| YOLO-TS | 75.08 | 74.43 | **89.70** | 63.36 | 23.39 | 23.39 |
+| EfficientNet-B0 | 81.68 | 75.42 | 89.12 | **188.44** | 4.06 | 4.06 |
+| **LENS-Net (ours)** | **85.09** | **79.32** | 88.38 | 64.33 | 453.54 | 25.93 |
 
 ## Requirements
 Use the `requirements.txt` file to install all the necessary libraries. Execute the following command:
@@ -72,54 +80,25 @@ Use the `requirements.txt` file to install all the necessary libraries. Execute 
 pip install -r requirements.txt
 ```
 
-## Data Pre-processing
-- The first step is data preparation. Begin by downloading the dataset, ensuring the folder structure remains unaltered. The dataset can be obtained from the [ERP-CORE repository](https://osf.io/thsqg/). Within the `data_preparation` directory, the `create_dataset.py` script processes the data to generate a Pickle file containing all examples, along with their corresponding subject and task labels. You can execute the script using the following command:
-
-```bash
-python erp_core.py
-```
-
-- Use the `sleepedfx.py` in the `SleepEDFx` folder for pre-processing the [SleepEDFx](https://www.physionet.org/content/sleep-edfx/1.0.0/) database. It can be implemented by the following command:
-
-```bash
-python sleepedfx.py
-```
-
 ## Reproducing Training Results
-
-The `gc_vase` directory contains code for the GC-VASE variant and the `ft_gc_vase` directory contains the subject adaptive fine-tuned version of GC-VASE using adapters and attention layers.
-
-- To train the GC-VASE model run the following command:
+- To run the detector use the following command:
 
 ```bash
-python train.py --sub_contra_s_enabled 1 --task_contra_t_enabled 1 --latent_permute_s_enabled 1 --latent_permute_t_enabled 1 
+python detector.py
 ```
 
-- To train the GC-VASE model without contrastive learning run the following command:
+- To run the classifier use the following command:
 
 ```bash
-python train.py --latent_permute_s_enabled 1 --latent_permute_t_enabled 1 
+python classifier.py
 ```
-
-- To train the GC-VASE model with Autoencoder (AE replacing VAE) run the following command:
-
-```bash
-python train.py --recon_enabled 1 
-```
-- To train the GC-VASE model with a single latent space run the following command:
-
-```bash
-python train-org.py --sub_cross_s_enabled 1 --task_cross_t_enabled 1 --epochs 1 
-```
-
-- To train the GC-VASE model without GCNN layers, edit the `split_model.py` and change the number of GCNN layers to `0`.
 
 ## Running the Evaluation Script
 
 To evaluate the model's performance run the following command:
 
 ```bash
-python eval.py --model_path model-name.pt --data_dir ./ --data_line simple 
+python eval.py
 ```
 ## Citation
 If you find this research work useful, please consider citing:
