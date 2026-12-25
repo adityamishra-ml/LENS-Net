@@ -3,7 +3,7 @@
 >  [Publication](adityamishra-ml.github.io/homepage) | [arXiv](https://arxiv.org/abs/2511.17183)
 
 ## Introduction
-> Traffic signboards are vital for road safety and intelligent transportation systems, enabling navigation and autonomous driving. Yet, recognizing traffic signs at night remains challenging due to visual noise and scarcity of public nighttime datasets. Despite advances in vision architectures, existing methods struggle with robustness under low illumination and fail to leverage complementary mutlimodal cues effectively. To overcome these limitations, firstly, we introduce INTSD, a large-scale dataset comprising street-level night-time images of traffic signboards collected across diverse regions of India. The dataset spans 41 traffic signboard classes captured under varying lighting and weather conditions, providing a comprehensive benchmark for both detection and classification tasks. To benchmark INTSD for night-time sign recognition, we conduct extensive evaluations using state-of-the-art detection and classification models. Secondly, we propose LENS-Net, which integrates an adaptive image enhancement detector for joint illumination correction and sign localization, followed by a structured multimodal CLIP-GCNN classifier that leverages cross-modal attention and graph-based reasoning for robust and semantically consistent recognition. Our method surpasses existing frameworks, with ablation studies confirming the effectiveness of its key components. The dataset and code for LENS-Net is publicly available for research.
+> Traffic sign recognition (TSR) degrades sharply at night, yet existing benchmarks are predominantly daytime, and synthetic day-to-night translation fails to reproduce headlight glare, motion blur, sensor noise, and underexposure. We introduce INTSD, an Indian nighttime traffic sign dataset of 11,016 street-level images with 14,044 annotated instances across 41 classes, collected on urban and rural roads with six consumer-grade sensors under varied illumination and weather. INTSD includes distractor classes (advertisement boards, tampered and ambiguous signs) that commonly cause false recognitions, together with per-image degradation attributes. We benchmark contemporary detectors and classifiers and provide LENS-Net, which couples an end-to-end adaptive illumination-enhancement module with detection, and a classifier that fuses vision-language representations with soft shape and color attribute reasoning. Cross-domain experiments show that models trained only on daytime Indian signs fail at night, with detection mAP@50 collapsing to about 5%, whereas adding INTSD restores it to over 91\%, even when controlling for training data volume. INTSD thus supplies training and validation signal that daytime data cannot. The [dataset](https://huggingface.co/datasets/SIR-Lab/INTSD) are publicly available.
 
 ## Model Architecture
 ![](images/LENS-Net.jpeg)
@@ -118,13 +118,11 @@ python eval.py --model_path model-name.pt --data_dir ./ --data_line simple
 If you find this research work useful, please consider citing:
 
 ```bash
-@inproceedings{mishra2025subject,
-  title={Subject Representation Learning from EEG using Graph Convolutional Variational Autoencoders},
-  author={Mishra, Aditya and Samin, Ahnaf Mozib and Etemad, Ali and Hashemi, Javad},
-  booktitle={ICASSP 2025-2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
-  pages={1--5},
-  year={2025},
-  organization={IEEE}
+@article{mishra2025benchmarking,
+  title={Benchmarking Nighttime Traffic Sign Recognition with Illumination-Adaptive Detection and Semantic Attribute Reasoning},
+  author={Mishra, Aditya and Agarwal, Akshay and Lone, Haroon},
+  journal={arXiv preprint arXiv:2511.17183},
+  year={2025}
 }
 ```
 
