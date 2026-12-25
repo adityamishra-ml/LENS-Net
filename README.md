@@ -1,5 +1,5 @@
 # LENS-Net: Learned Enhancement & Nodal-Semantic Network
-> Navigating in the Dark: A Multimodal Framework and Dataset for Nighttime Traffic Sign Recognition [CVPR 2026]
+> Navigating in the Dark: A Multimodal Framework and Dataset for Nighttime Traffic Sign Recognition [IEEE Transactions-ITS]
 >  [Publication](adityamishra-ml.github.io/homepage) | [arXiv](https://arxiv.org/abs/2511.17183)
 
 ## Introduction
@@ -11,25 +11,32 @@
 
 ## Predictions
 ![](images/pred1.jpeg)
->blah blah blah.
+>Qualitative results of LENS-Net on INTSD.
 
 ## INTSD v/s Other Datasets
->Table 1: Overview of traffic sign datasets. ‡ TT100K has only 10000 images with signboard in it. §video-frames covering only 15,630
-unique signs. ¶45 classes have more than 100 examples. ⊺ The MVD data set only contains front and back signboard classes. † signifies if
-the dataset contains more than 50% night-time images.
-| Dataset   |  Images | Classes |   Signs | Attributes                                                   | Region  | Boxes | Unique | Heavily Night-time† |
-| --------- | ------: | ------: | ------: | ------------------------------------------------------------ | ------- | :---: | :----: | :-----------------: |
-| **INTSD** |   6,004 |      41 |  14,044 | tampered, blur, glare, advertisements, MTSD attributes       | India   |   ✓   |    ✗   |          ✓          |
-| MTSD      | 105,830 |     400 | 354,154 | occluded, exterior, dummy, out-of-frame, included, ambiguous | Global  |   ✓   |    ✓   |          ✗          |
-| TT100K‡   | 100,000 |    221¶ |  26,349 | ✗                                                            | China   |   ✓   |    ✓   |          ✗          |
-| MVD⊥      |  20,000 |       2 | 174,541 | ✗                                                            | Global  |   ✓   |    ✓   |          ✗          |
-| BDD100K   | 100,000 |       1 | 343,777 | ✗                                                            | USA     |   ✓   |    ✗   |          ✗          |
-| GTSDB     |     900 |      43 |     852 | ✗                                                            | Germany |   ✓   |    ✗   |          ✗          |
-| RTSD§     | 179,138 |     156 | 104,358 | ✗                                                            | Russia  |   ✓   |    ✗   |          ✗          |
-| STS       |   3,777 |      20 |   5,582 | ✗                                                            | Sweden  |   ✓   |    ✗   |          ✗          |
-| LISA      |   6,610 |      47 |   7,855 | ✗                                                            | USA     |   ✓   |    ✗   |          ✗          |
-| GTSRB     |       ✗ |      43 |  39,210 | ✗                                                            | Germany |   ✗   |    ✓   |          ✗          |
-| BelgiumTS |       ✗ |     108 |   8,851 | ✗                                                            | Belgium |   ✗   |    ✗   |          ✗          |
+**Table 1: Overview of traffic sign datasets.**
+
+| Dataset | Images | Classes | Signs | Attributes | Region | Boxes | Unique | Heavily Night-time<sup>†</sup> |
+| :--- | ---: | ---: | ---: | :--- | :--- | :---: | :---: | :---: |
+| **INTSD** | **6,004** | **41** | **14,044** | tampered, blur, glare, advertisements, MTSD attributes | India | ✓ | ✗ | ✓ |
+| MTSD | 105,830 | 400 | 354,154 | occluded, exterior, dummy, out-of-frame, included, ambiguous | Global | ✓ | ✓ | ✗ |
+| TT100K<sup>‡</sup> | 100,000 | 221<sup>¶</sup> | 26,349 | ✗ | China | ✓ | ✓ | ✗ |
+| MVD<sup>⊥</sup> | 20,000 | 2 | 174,541 | ✗ | Global | ✓ | ✓ | ✗ |
+| BDD100K | 100,000 | 1 | 343,777 | ✗ | USA | ✓ | ✗ | ✗ |
+| GTSDB | 900 | 43 | 852 | ✗ | Germany | ✓ | ✗ | ✗ |
+| RTSD<sup>§</sup> | 179,138 | 156 | 104,358 | ✗ | Russia | ✓ | ✗ | ✗ |
+| STS | 3,777 | 20 | 5,582 | ✗ | Sweden | ✓ | ✗ | ✗ |
+| LISA | 6,610 | 47 | 7,855 | ✗ | USA | ✓ | ✗ | ✗ |
+| GTSRB | ✗ | 43 | 39,210 | ✗ | Germany | ✗ | ✓ | ✗ |
+| BelgiumTS | ✗ | 108 | 8,851 | ✗ | Belgium | ✗ | ✗ | ✗ |
+
+<sub>
+<sup>†</sup> Dataset contains more than 50% night-time images.<br>
+<sup>‡</sup> Only 10,000 TT100K images contain signboards.<br>
+<sup>¶</sup> 45 classes have more than 100 examples.<br>
+<sup>⊥</sup> MVD only contains front and back signboard classes.<br>
+<sup>§</sup> Video frames covering only 15,630 unique signs.
+</sub>
 
 
 ## Results
