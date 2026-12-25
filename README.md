@@ -18,7 +18,7 @@
 
 | Dataset | Images | Classes | Signs | Attributes | Region | Boxes | Unique | Heavily Night-time<sup>†</sup> |
 | :--- | ---: | ---: | ---: | :--- | :--- | :---: | :---: | :---: |
-| **INTSD** | **6,004** | **41** | **14,044** | tampered, blur, glare, advertisements, MTSD attributes | India | ✓ | ✗ | ✓ |
+| **INTSD** | **11,016** | **41** | **14,044** | tampered, blur, glare, advertisements, MTSD attributes | India | ✓ | ✗ | ✓ |
 | MTSD | 105,830 | 400 | 354,154 | occluded, exterior, dummy, out-of-frame, included, ambiguous | Global | ✓ | ✓ | ✗ |
 | TT100K<sup>‡</sup> | 100,000 | 221<sup>¶</sup> | 26,349 | ✗ | China | ✓ | ✓ | ✗ |
 | MVD<sup>⊥</sup> | 20,000 | 2 | 174,541 | ✗ | Global | ✓ | ✓ | ✗ |
